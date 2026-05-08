@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OptiSignal FTTH | App Medidor de Sinal Fibra Óptica</title>
+  <meta name="description" content="OptiSignal FTTH - Aplicativo profissional para cálculo de potência, perdas e medição de sinal de fibra óptica. Ferramenta essencial para técnicos FTTH." />
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #020814, #04152b);
+      color: white;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      position: sticky;
+      top: 0;
+      background: rgba(2,8,20,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #00ff66;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 0;
+      gap: 40px;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 span {
+      color: #00ff66;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #d0d0d0;
+      margin-bottom: 25px;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      color: #00ff66;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #00cc44, #00ff66);
+      color: #000;
+      padding: 18px 35px;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 0 20px rgba(0,255,102,0.4);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(0,255,102,0.7);
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: center;
+      min-width: 300px;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(0,150,255,0.4);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.3rem;
+      margin-bottom: 40px;
+      color: #00ff66;
+    }
+
+    .features {
+      padding: 60px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 25px;
+      border-radius: 16px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #00ff66;
+    }
+
+    .card h3 {
+      color: #00ff66;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .benefits {
+      padding: 60px 0;
+    }
+
+    .benefits ul {
+      list-style: none;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .benefits li {
+      padding: 15px;
+      margin-bottom: 12px;
+      background: rgba(255,255,255,0.04);
+      border-left: 4px solid #00ff66;
+      border-radius: 8px;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 70px 20px;
+      background: linear-gradient(180deg, rgba(0,255,102,0.08), rgba(0,255,102,0.02));
+    }
+
+    .cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: auto;
+      margin-bottom: 30px;
+      color: #d0d0d0;
+      font-size: 1.1rem;
+    }
+
+    .faq {
+      padding: 60px 0;
+    }
+
+    .faq-item {
+      margin-bottom: 20px;
+      padding: 20px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px;
+    }
+
+    .faq-item h4 {
+      color: #00ff66;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 50px;
+      color: #b0b0b0;
+    }
+
+    @media (max-width: 768px) {
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .price {
+        font-size: 2rem;
+      }
+
+      .cta h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">OptiSignal <span>FTTH</span></div>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="hero-text">
+    <h1>O App Definitivo para <span>Técnicos de Fibra Óptica</span></h1>
+    <p>Calcule potência, perdas, splitters, CTOs, clientes e medições de forma rápida, precisa e profissional diretamente do seu celular.</p>
+    <div class="price">R$ 34,90</div>
+    <a href="https://pay.kiwify.com.br/flHgNVI" class="btn" target="_blank">COMPRAR AGORA</a>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://i.imgur.com/8Q9vKpA.png" alt="OptiSignal FTTH App">
+  </div>
+</section>
+
+<section class="features container">
+  <h2 class="section-title">Funcionalidades Poderosas</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Cálculo Preciso</h3>
+      <p>Resultados imediatos para potência de sinal e perdas ópticas.</p>
+    </div>
+
+    <div class="card">
+      <h3>Splitters Personalizados</h3>
+      <p>Monte diferentes cenários de rede com facilidade.</p>
+    </div>
+
+    <div class="card">
+      <h3>CTOs Organizadas</h3>
+      <p>Gerencie caixas e estrutura de distribuição.</p>
+    </div>
+
+    <div class="card">
+      <h3>Cadastro de Clientes</h3>
+      <p>Organize clientes e instalações no mesmo sistema.</p>
+    </div>
+
+    <div class="card">
+      <h3>Medições Técnicas</h3>
+      <p>Controle profissional para campo e manutenção.</p>
+    </div>
+
+    <div class="card">
+      <h3>Resultado Instantâneo</h3>
+      <p>Economize tempo e reduza erros técnicos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="benefits container">
+  <h2 class="section-title">Por que comprar agora?</h2>
+  <ul>
+    <li>✔ Evite erros em projetos FTTH</li>
+    <li>✔ Reduza retrabalho e prejuízo</li>
+    <li>✔ Tenha uma ferramenta profissional no bolso</li>
+    <li>✔ Ideal para técnicos, provedores e instaladores</li>
+    <li>✔ Interface rápida, prática e eficiente</li>
+    <li>✔ Aumente sua produtividade em campo</li>
+  </ul>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>A Ferramenta Que Todo Técnico de Fibra Precisa</h2>
+    <p>Por apenas R$ 34,90 você terá acesso a um sistema prático e profissional para transformar sua rotina técnica.</p>
+    <a href="https://pay.kiwify.com.br/flHgNVI" class="btn" target="_blank">GARANTIR MEU ACESSO</a>
+  </div>
+</section>
+
+<section class="faq container">
+  <h2 class="section-title">Perguntas Frequentes</h2>
+
+  <div class="faq-item">
+    <h4>Esse aplicativo serve para iniciantes?</h4>
+    <p>Sim. A interface foi criada para ser simples e prática, mesmo para quem está começando.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>O pagamento é único?</h4>
+    <p>Sim. Você paga apenas uma vez e recebe acesso ao aplicativo.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>Posso usar em campo?</h4>
+    <p>Sim. O app foi desenvolvido para técnicos usarem diretamente no celular.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>Recebo suporte?</h4>
+    <p>Sim. Você terá acesso conforme disponibilidade do produto.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Desenvolvido por Cristophy Pessoa dos Santos © 2026 | OptiSignal FTTH</p>
+</footer>
+
+</body>
+</html>
